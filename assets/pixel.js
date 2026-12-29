@@ -6,7 +6,8 @@
 (function (w, d) {
   // يعمل على الموقع الحقيقي فقط، حتى لا تصل زيارات المعاينة والاختبارات المحلية لحساب الإعلانات
   if (w.fbq || !/^(www\.)?vitamik\.com$/.test(location.hostname)) return;
-  var ID = "28877128168623335", KEY = /[?&]k=/;
+  // حسابان لإعلانات Meta: الزيارة وأحداث الطلب (من shop.js) تُرسل للاثنين تلقائياً لأن fbq("track") يبث لكل بكسل مُهيّأ
+  var IDS = ["28877128168623335", "4671566366421531"], KEY = /[?&]k=/;
   function start() {
     if (KEY.test(location.hash)) return;
     var n = w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -17,8 +18,7 @@
     t.async = true;
     t.src = "https://connect.facebook.net/en_US/fbevents.js";
     s.parentNode.insertBefore(t, s);
-    fbq("set", "autoConfig", false, ID);   // لا يقرأ الأزرار والحقول تلقائياً
-    fbq("init", ID);
+    IDS.forEach(function (id) { fbq("set", "autoConfig", false, id); fbq("init", id); });   // لا يقرأ الأزرار والحقول تلقائياً
     fbq("track", "PageView");
   }
   // رابط الطلب الآمن فيه مفتاح يفتح بيانات العميل: ننتظر حتى يحفظه shop.js ويمسحه من العنوان، فلا يصل لفيسبوك
